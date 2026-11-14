@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cxdvtmrd0ipjs"]
+
+[ext_resource type="Texture2D" uid="uid://kgga14e62e4a" path="res://src/assets/placeholders/gary.webp" id="1_hbtwl"]
+[ext_resource type="Script" uid="uid://bxbtodpkobfm8" path="res://src/scripts/dungeon_exit.gd" id="1_ian1u"]
+[ext_resource type="FontFile" uid="uid://cm7kqgl0xoxsh" path="res://src/assets/fonts/wondermail.ttf" id="2_uev4h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ge75f"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="DungeonExit" type="Node3D" unique_id=403897322]
+script = ExtResource("1_ian1u")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1855975094]
+shaded = true
+double_sided = false
+texture = ExtResource("1_hbtwl")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1260216441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+pixel_size = 0.015
+text = "EXIT"
+font = ExtResource("2_uev4h")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=552587186]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1752126684]
+shape = SubResource("BoxShape3D_ge75f")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

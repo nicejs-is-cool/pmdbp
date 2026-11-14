@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://di18nhlvqun1u" path="res://src/scripts/dungeon_main.gd" id="1_wdb6u"]
 [ext_resource type="MeshLibrary" uid="uid://bn3y3iacsi7my" path="res://src/assets/placeholders/dungeon_tiles/dungeontiles.meshlib" id="2_eckc7"]
 [ext_resource type="Script" uid="uid://bfrhrj7jd04u" path="res://src/scripts/DungeonMeshGenerator.cs" id="4_k3emk"]
+[ext_resource type="PackedScene" uid="uid://cxdvtmrd0ipjs" path="res://src/scenes/dungeon_exit.tscn" id="5_h0dj0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_k3emk"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -28,7 +29,7 @@ environment = SubResource("Environment_jh0n3")
 
 [node name="Player" parent="." unique_id=626342499 instance=ExtResource("1_w8c44")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 14.979715, 2)
-gravity_enabled = false
+gravity_enabled = true
 
 [node name="Camera" type="Camera3D" parent="Player" unique_id=1930054693]
 transform = Transform3D(1, 0, 0, 0, 0.777825, 0.62848103, 0, -0.62848103, 0.777825, 0, 2.1929061, 1.9976249)
@@ -42,3 +43,8 @@ data = {
 
 [node name="DungeonMesh" type="Node3D" parent="." unique_id=1235536515]
 script = ExtResource("4_k3emk")
+
+[node name="DungeonExit" parent="." unique_id=403897322 instance=ExtResource("5_h0dj0")]
+
+[connection signal="Generated" from="DungeonMesh" to="." method="_on_dungeon_mesh_generated"]
+[connection signal="exit_entered" from="DungeonExit" to="." method="_on_dungeon_exit_exit_entered"]

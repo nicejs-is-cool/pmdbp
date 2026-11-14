@@ -7,7 +7,7 @@ class_name Player
 #might lowk move these two vars to Actor
 @export var SPEED = 5.0
 @export var JUMP_VELOCITY = 4.5
-@export var gravity_enabled: bool = true
+@export var gravity_enabled = true
 var is_moving = false
 
 func _physics_process(delta: float) -> void:

@@ -25,8 +25,11 @@ namespace BPE
 		[Export] public Color WaterColor { get; set; } = new Color(0.2f, 0.4f, 0.85f);
 		[Export] public Color WallColor { get; set; } = new Color(0.6f, 0.6f, 0.65f);
 		[Export] public Color UnknownColor { get; set; } = new Color(1f, 0f, 1f);
+
+		[Signal]
+		public delegate void GeneratedEventHandler();
 		
-		public DungeonGenContext Context { get; private set; }
+		public MapGenContext Context { get; private set; }
 
 		private Node3D _generated;
 
@@ -71,11 +74,63 @@ namespace BPE
 			Context = BuildLayout().GenMap(seed);
 			BuildMeshAndCollision(Context);
 		}
+		public Vector2 GetEntranceGridPosition()
+		{
+			foreach (var entrance in Context.Map.GenEntrances) {
+				GD.Print($"Entrance: {entrance.Loc.X}, {entrance.Loc.Y}");
+				return new Vector2(entrance.Loc.X, entrance.Loc.Y);
+			}
+			return new Vector2(0, 0);
+		}
+		public Vector2 GetExitGridPosition()
+		{
+			foreach (var exit in Context.Map.GenExits)
+			{
+				return new Vector2(exit.Loc.X, exit.Loc.Y);
+			}
+			return new Vector2(0, 0);
+		}
 
 		// RogueElements layout (grid of rooms, halls, plus some water)
-		private static MapGen<DungeonGenContext> BuildLayout()
+		private static MapGen<MapGenContext> BuildLayout()
 		{
-			var layout = new MapGen<DungeonGenContext>();
+			var layout = new MapGen<MapGenContext>();
+			var startGen = new InitGridPlanStep<MapGenContext>(1)
+			{
+				CellX = 3,
+				CellY = 2,
+				CellWidth = 9,
+				CellHeight = 9,
+			};
+			layout.GenSteps.Add(-4, startGen);
+			var path = new GridPathBranch<MapGenContext>
+			{
+				RoomRatio = new RandRange(70),
+				BranchRatio = new RandRange(0, 50),
+			};
+			
+			var genericRooms = new SpawnList<RoomGen<MapGenContext>>
+			{
+				{ new RoomGenSquare<MapGenContext>(new RandRange(4, 8), new RandRange(4, 8)), 10 },
+				{ new RoomGenRound<MapGenContext>(new RandRange(5, 9), new RandRange(5, 9)), 10 }
+			};
+			path.GenericRooms = genericRooms;
+
+			var genericHalls = new SpawnList<PermissiveRoomGen<MapGenContext>>
+            {
+                { new RoomGenAngledHall<MapGenContext>(50), 10 },
+            };
+            path.GenericHalls = genericHalls;
+			layout.GenSteps.Add(-4, path);
+
+            // Output the rooms into a FloorPlan
+            layout.GenSteps.Add(-2, new DrawGridToFloorStep<MapGenContext>());
+
+            // Draw the rooms of the FloorPlan onto the tiled map, with 1 TILE padded on each side
+            layout.GenSteps.Add(0, new DrawFloorToTileStep<MapGenContext>(1));
+			layout.GenSteps.Add(2, new FloorStairsStep<MapGenContext, StairsUp, StairsDown>(0, new StairsUp(), new StairsDown()));
+			return layout;
+			/*var layout = new MapGen<DungeonGenContext>();
 
 			layout.GenSteps.Add(-4, new InitGridPlanStep<DungeonGenContext>(1)
 			{
@@ -113,11 +168,12 @@ namespace BPE
 			layout.GenSteps.Add(4, new DropDiagonalBlockStep<DungeonGenContext>(new DungeonTile(DungeonTile.Water)));
 			layout.GenSteps.Add(4, new EraseIsolatedStep<DungeonGenContext>(new DungeonTile(DungeonTile.Water)));
 
-			return layout;
+			return layout;*/
+
 		}
 
 		// Mesh + collision
-		private void BuildMeshAndCollision(DungeonGenContext map)
+		private void BuildMeshAndCollision(MapGenContext map)
 		{
 			if (_generated != null)
 			{
@@ -133,8 +189,8 @@ namespace BPE
 			{
 				for (int z = 0; z < map.Height; z++)
 				{
-					int id = map.Tiles[x][z].ID;
-					if (id == DungeonTile.Wall)
+					int id = map.Map.Tiles[x][z].ID;
+					if (id == Map.WALL_TERRAIN_ID)
 						continue;
 
 					// Floor quad
@@ -183,13 +239,14 @@ namespace BPE
 			var body = new StaticBody3D { Name = "Collision" };
 			body.AddChild(new CollisionShape3D { Shape = shape });
 			_generated.AddChild(body);
+			EmitSignal(SignalName.Generated);
 		}
 
-		private static bool IsWall(DungeonGenContext map, int x, int z)
+		private static bool IsWall(MapGenContext map, int x, int z)
 		{
 			if (x < 0 || z < 0 || x >= map.Width || z >= map.Height)
 				return true; // out of bounds counts as wall
-			return map.Tiles[x][z].ID == DungeonTile.Wall;
+			return map.Map.Tiles[x][z].ID == Map.WALL_TERRAIN_ID;
 		}
 
 		private Vector3 Corner(int x, int z, float height) => new Vector3(x * CellSize, height, z * CellSize);
@@ -198,9 +255,9 @@ namespace BPE
 		{
 			switch (id)
 			{
-				case DungeonTile.Floor: return FloorColor;
-				case DungeonTile.Water: return WaterColor;
-				case DungeonTile.Wall: return WallColor;
+				case Map.ROOM_TERRAIN_ID: return FloorColor;
+				case Map.WATER_TERRAIN_ID: return WaterColor;
+				case Map.WALL_TERRAIN_ID: return WallColor;
 				default: return UnknownColor;
 			}
 		}

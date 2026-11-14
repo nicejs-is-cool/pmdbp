@@ -25,7 +25,7 @@ namespace BPE
     /// The map RogueElements generates into.
     /// MapGen creates it through Activator.CreateInstance, so it needs a parameterless constructor.
     /// </summary>
-    public class DungeonGenContext : ITiledGenContext, IRoomGridGenContext, IPlaceableGenContext
+    public class DungeonGenContext : ITiledGenContext, IRoomGridGenContext
     {
         public IRandom Rand { get; private set; }
         public FloorPlan RoomPlan { get; private set; }
