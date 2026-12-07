@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cdgx13ceoa2uc" path="res://src/scenes/player.tscn" id="1_w8c44"]
 [ext_resource type="Script" uid="uid://di18nhlvqun1u" path="res://src/scripts/dungeon_main.gd" id="1_wdb6u"]
 [ext_resource type="MeshLibrary" uid="uid://bn3y3iacsi7my" path="res://src/assets/placeholders/dungeon_tiles/dungeontiles.meshlib" id="2_eckc7"]
+[ext_resource type="Script" uid="uid://clq0cvg7o2cbj" path="res://src/scripts/components/GridMovementComponent.gd" id="3_jh0n3"]
 [ext_resource type="Script" uid="uid://bfrhrj7jd04u" path="res://src/scripts/DungeonMeshGenerator.cs" id="4_k3emk"]
 [ext_resource type="PackedScene" uid="uid://cxdvtmrd0ipjs" path="res://src/scenes/dungeon_exit.tscn" id="5_h0dj0"]
 
@@ -29,10 +30,14 @@ environment = SubResource("Environment_jh0n3")
 
 [node name="Player" parent="." unique_id=626342499 instance=ExtResource("1_w8c44")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 14.979715, 2)
-gravity_enabled = true
 
 [node name="Camera" type="Camera3D" parent="Player" unique_id=1930054693]
 transform = Transform3D(1, 0, 0, 0, 0.777825, 0.62848103, 0, -0.62848103, 0.777825, 0, 2.1929061, 1.9976249)
+
+[node name="GridMovementComponent" type="Node" parent="Player" unique_id=315540707 node_paths=PackedStringArray("actor")]
+script = ExtResource("3_jh0n3")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://clq0cvg7o2cbj"
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1360588251]
 visible = false
