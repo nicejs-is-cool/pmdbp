@@ -22,7 +22,7 @@ sky = SubResource("Sky_h0dj0")
 script = ExtResource("1_wdb6u")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=68910453]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(0.5520695, -0.06658947, 0.83113486, -0.35359022, 0.88403857, 0.30569533, -0.7551114, -0.46264622, 0.46450534, 0, 0, 0)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1601988392]

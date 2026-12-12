@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ba2rjd36rbjlt"]
+
+[ext_resource type="Shader" uid="uid://cdqi375u8nxde" path="res://src/assets/shaders/test_quant.gdshader" id="1_bhl2l"]
+[ext_resource type="Texture2D" uid="uid://kgga14e62e4a" path="res://src/assets/placeholders/gary.webp" id="2_8rxo6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_8rxo6"]
+size = Vector2(64, 64)
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bhl2l")
+shader_parameter/posterize_levels = 16
+shader_parameter/albedo_map = ExtResource("2_8rxo6")
+shader_parameter/normal_map = SubResource("PlaceholderTexture2D_8rxo6")
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv_tiling = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)

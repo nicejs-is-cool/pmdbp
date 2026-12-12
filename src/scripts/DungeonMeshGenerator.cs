@@ -117,17 +117,17 @@ namespace BPE
 			path.GenericRooms = genericRooms;
 
 			var genericHalls = new SpawnList<PermissiveRoomGen<MapGenContext>>
-            {
-                { new RoomGenAngledHall<MapGenContext>(50), 10 },
-            };
-            path.GenericHalls = genericHalls;
+			{
+				{ new RoomGenAngledHall<MapGenContext>(50), 10 },
+			};
+			path.GenericHalls = genericHalls;
 			layout.GenSteps.Add(-4, path);
 
-            // Output the rooms into a FloorPlan
-            layout.GenSteps.Add(-2, new DrawGridToFloorStep<MapGenContext>());
+			// Output the rooms into a FloorPlan
+			layout.GenSteps.Add(-2, new DrawGridToFloorStep<MapGenContext>());
 
-            // Draw the rooms of the FloorPlan onto the tiled map, with 1 TILE padded on each side
-            layout.GenSteps.Add(0, new DrawFloorToTileStep<MapGenContext>(1));
+			// Draw the rooms of the FloorPlan onto the tiled map, with 1 TILE padded on each side
+			layout.GenSteps.Add(0, new DrawFloorToTileStep<MapGenContext>(1));
 			layout.GenSteps.Add(2, new FloorStairsStep<MapGenContext, StairsUp, StairsDown>(0, new StairsUp(), new StairsDown()));
 			return layout;
 			/*var layout = new MapGen<DungeonGenContext>();
