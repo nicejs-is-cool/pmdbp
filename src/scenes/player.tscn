@@ -54,6 +54,7 @@ tree_root = SubResource("AnimationNodeStateMachine_2ftxi")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/MovementBlendSpace/blend_position = Vector2(0, -0.0062111616)
+parameters/MovementBlendSpace/observer = null
 
 [node name="FreeFormMovementComponent" type="Node" parent="." index="5" unique_id=2061768736 node_paths=PackedStringArray("actor")]
 script = ExtResource("4_l2v1k")
