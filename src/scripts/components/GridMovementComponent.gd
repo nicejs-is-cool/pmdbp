@@ -1,28 +1,23 @@
-class_name GridMovementComponent extends Node
+class_name GridMovementComponent extends MovementComponent
 
-@export var grid_dimensions: Vector2
-@export var actor: Actor: # i wonder if this counts as a cyclical ref
-	set(value):
-		actor = value
-		if actor != null: update_position()
-@export var position: Vector2:
-	set(value):
-		position = value
-		if actor != null: update_position()
-@export var spacing: int = 1
+@export var grid_tile_size: float = 1.0
+@export var gravity_raycast: RayCast3D
 
-func _ready() -> void:
-	#update_position()
-	pass
+var is_moving := false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func move():
+	if input_direction:
+		if not is_moving:
+			is_moving = true
+			var tween = create_tween()
+			tween.tween_property(character, "position", character.position + Vector3(input_direction.x, 0, input_direction.y) * grid_tile_size, 0.35)
+			tween.tween_callback(move_false)
 
-func get_real_position() -> Vector3:
-	var realPosition = position * spacing
-	print(realPosition)
-	return Vector3(realPosition.x, 0, realPosition.y)
+func move_false(): is_moving = false
 
-func update_position() -> void:
-	actor.position = get_real_position()
+func tick(delta: float) -> void:
+	if gravity_raycast and gravity_enabled:
+		var collider := gravity_raycast.get_collider()
+		if collider == null:
+			character.position += character.get_gravity() * delta
+	move()

@@ -1,21 +1,22 @@
+using RogueElements;
+using Godot;
 using System;
 using System.Collections.Generic;
-using RogueElements;
-// code taken from rogue elements
-namespace BPE {
-    public abstract class BaseMapGenContext<TMap> : ITiledGenContext
-        where TMap : BaseMap, new()
+
+namespace BPE
+{
+    [GlobalClass]
+    public partial class MapGenContext : GodotObject, ITiledGenContext, IFloorPlanGenContext, IRoomGridGenContext, IViewPlaceableGenContext<StairsUp>, IViewPlaceableGenContext<StairsDown>
     {
-        protected BaseMapGenContext()
+        public MapGenContext()
         {
-            this.Map = new TMap();
+            this.Map = new Map();
         }
+        public Map Map { get; set; }
 
-        public TMap Map { get; set; }
+        public ITile RoomTerrain => new Tile(TileType.ROOM);
 
-        public ITile RoomTerrain => new Tile(BaseMap.ROOM_TERRAIN_ID);
-
-        public ITile WallTerrain => new Tile(BaseMap.WALL_TERRAIN_ID);
+        public ITile WallTerrain => new Tile(TileType.WALL);
 
         public bool TilesInitialized => this.Map.Tiles != null;
 
@@ -28,8 +29,6 @@ namespace BPE {
         public IRandom Rand => this.Map.Rand;
 
         public ITile GetTile(Loc loc) => this.Map.Tiles[loc.X][loc.Y];
-
-        public virtual bool CanSetTile(Loc loc, ITile tile) => true;
 
         public bool TrySetTile(Loc loc, ITile tile)
         {
@@ -52,12 +51,12 @@ namespace BPE {
 
         bool ITiledGenContext.TileBlocked(Loc loc)
         {
-            return this.Map.Tiles[loc.X][loc.Y].ID == BaseMap.WALL_TERRAIN_ID;
+            return this.Map.Tiles[loc.X][loc.Y].ID == TileType.WALL;
         }
 
         bool ITiledGenContext.TileBlocked(Loc loc, bool diagonal)
         {
-            return this.Map.Tiles[loc.X][loc.Y].ID == BaseMap.WALL_TERRAIN_ID;
+            return this.Map.Tiles[loc.X][loc.Y].ID == TileType.WALL;
         }
 
         public virtual void CreateNew(int width, int height, bool wrap = false)
@@ -68,14 +67,6 @@ namespace BPE {
         public virtual void FinishGen()
         {
         }
-    }
-public class MapGenContext : BaseMapGenContext<Map>, IFloorPlanGenContext, IRoomGridGenContext, IViewPlaceableGenContext<StairsUp>, IViewPlaceableGenContext<StairsDown>
-    {
-        public MapGenContext()
-            : base()
-        {
-        }
-
         protected delegate List<Loc> GetOpen(Rect rect);
 
         public FloorPlan RoomPlan { get; private set; }
@@ -90,7 +81,7 @@ public class MapGenContext : BaseMapGenContext<Map>, IFloorPlanGenContext, IRoom
 
         int IViewPlaceableGenContext<StairsDown>.Count => this.GenExits.Count;
 
-        public override bool CanSetTile(Loc loc, ITile tile)
+        public bool CanSetTile(Loc loc, ITile tile)
         {
             for (int ii = 0; ii < this.GenEntrances.Count; ii++)
             {
@@ -163,6 +154,6 @@ public class MapGenContext : BaseMapGenContext<Map>, IFloorPlanGenContext, IRoom
             return Grid.FindTilesInBox(rect.Start, rect.Size, CheckOp);
         }
 
-        private bool IsTileOccupied(Loc loc) => this.Map.Tiles[loc.X][loc.Y].ID != Map.ROOM_TERRAIN_ID;
+        private bool IsTileOccupied(Loc loc) => this.Map.Tiles[loc.X][loc.Y].ID != TileType.ROOM;
     }
 }

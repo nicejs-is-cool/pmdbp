@@ -2,8 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://bmdrtgy86vltu" path="res://src/scenes/actor.tscn" id="1_cusn3"]
 [ext_resource type="Script" uid="uid://des2esnjui3ql" path="res://src/scripts/player.gd" id="2_hwyk6"]
-[ext_resource type="Script" uid="uid://c47chg2ta7gqv" path="res://src/scripts/components/FreeFormMovementComponent.gd" id="4_l2v1k"]
+[ext_resource type="Script" uid="uid://caqrrxmyidgph" path="res://src/scripts/components/Component.gd" id="4_0qy4j"]
+[ext_resource type="Script" uid="uid://tnpqebb5w0an" path="res://src/scripts/components/PlayerInputComponent.gd" id="4_ya6j6"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://dfjsx6rcxcbvu" path="res://src/assets/player_movement_blendspace.tres" id="5_0qy4j"]
+[ext_resource type="Script" uid="uid://d0mjdqgyafg2" path="res://src/scripts/components/MovementComponent.gd" id="5_8v6aa"]
+[ext_resource type="Script" uid="uid://btwrqkhgbaxoi" path="res://src/scripts/components/GridMovementComponent.gd" id="7_8v6aa"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hwyk6"]
 animation = &"AnimData/Idle"
@@ -39,8 +42,9 @@ states/SpriteDirection_North/position = Vector2(393, 240)
 transitions = ["Start", "MovementBlendSpace", SubResource("AnimationNodeStateMachineTransition_ya6j6"), "MovementBlendSpace", "AnimData_Idle", SubResource("AnimationNodeStateMachineTransition_0qy4j"), "AnimData_Idle", "SpriteDirection_North", SubResource("AnimationNodeStateMachineTransition_8v6aa"), "SpriteDirection_North", "MovementBlendSpace", SubResource("AnimationNodeStateMachineTransition_4pcbe")]
 graph_offset = Vector2(-20, 71)
 
-[node name="Player" unique_id=626342499 instance=ExtResource("1_cusn3")]
+[node name="Player" unique_id=626342499 node_paths=PackedStringArray("movement_component") instance=ExtResource("1_cusn3")]
 script = ExtResource("2_hwyk6")
+movement_component = NodePath("Component/GridMovementComponent")
 
 [node name="Sprite" parent="." index="0" unique_id=434802175]
 frame = 0
@@ -56,9 +60,27 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/MovementBlendSpace/blend_position = Vector2(0, -0.0062111616)
 parameters/MovementBlendSpace/observer = null
 
-[node name="FreeFormMovementComponent" type="Node" parent="." index="5" unique_id=2061768736 node_paths=PackedStringArray("actor")]
-script = ExtResource("4_l2v1k")
-actor = NodePath("..")
-metadata/_custom_type_script = "uid://c47chg2ta7gqv"
+[node name="Component" type="Node" parent="." index="5" unique_id=1642101828]
+script = ExtResource("4_0qy4j")
+metadata/_custom_type_script = "uid://caqrrxmyidgph"
+
+[node name="InputComponent" type="Node" parent="Component" index="0" unique_id=173123948]
+unique_name_in_owner = true
+script = ExtResource("4_ya6j6")
+metadata/_custom_type_script = "uid://tnpqebb5w0an"
+
+[node name="MovementComponent" type="Node" parent="Component" index="1" unique_id=1401650625 node_paths=PackedStringArray("character")]
+script = ExtResource("5_8v6aa")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://d0mjdqgyafg2"
+
+[node name="GridMovementComponent" type="Node" parent="Component" index="2" unique_id=113242548 node_paths=PackedStringArray("gravity_raycast", "character")]
+script = ExtResource("7_8v6aa")
+gravity_raycast = NodePath("../../GravityRay")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://btwrqkhgbaxoi"
+
+[node name="GravityRay" type="RayCast3D" parent="." index="6" unique_id=2006355022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3361084, 0)
 
 [connection signal="animation_started" from="AnimationTree" to="." method="_on_animation_tree_animation_started"]

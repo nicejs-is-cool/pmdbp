@@ -189,8 +189,8 @@ namespace BPE
 			{
 				for (int z = 0; z < map.Height; z++)
 				{
-					int id = map.Map.Tiles[x][z].ID;
-					if (id == Map.WALL_TERRAIN_ID)
+					TileType id = map.Map.Tiles[x][z].ID;
+					if (id == TileType.WALL)
 						continue;
 
 					// Floor quad
@@ -246,18 +246,18 @@ namespace BPE
 		{
 			if (x < 0 || z < 0 || x >= map.Width || z >= map.Height)
 				return true; // out of bounds counts as wall
-			return map.Map.Tiles[x][z].ID == Map.WALL_TERRAIN_ID;
+			return map.Map.Tiles[x][z].ID == TileType.WALL;
 		}
 
 		private Vector3 Corner(int x, int z, float height) => new Vector3(x * CellSize, height, z * CellSize);
 
-		private Color ColorFor(int id)
+		private Color ColorFor(TileType id)
 		{
 			switch (id)
 			{
-				case Map.ROOM_TERRAIN_ID: return FloorColor;
-				case Map.WATER_TERRAIN_ID: return WaterColor;
-				case Map.WALL_TERRAIN_ID: return WallColor;
+				case TileType.ROOM: return FloorColor;
+				case TileType.WATER: return WaterColor;
+				case TileType.WALL: return WallColor;
 				default: return UnknownColor;
 			}
 		}
