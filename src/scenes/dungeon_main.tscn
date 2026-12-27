@@ -31,7 +31,7 @@ environment = SubResource("Environment_jh0n3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 14.979715, 2)
 
 [node name="Camera" type="Camera3D" parent="Player" unique_id=1930054693]
-transform = Transform3D(1, 0, 0, 0, 0.777825, 0.62848103, 0, -0.62848103, 0.777825, 0, 2.1929061, 1.9976249)
+transform = Transform3D(1, 0, 0, 0, 0.5653495, 0.8248515, 0, -0.8248515, 0.5653495, 0, 2.644516, 1.4367418)
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1360588251]
 visible = false
@@ -43,6 +43,7 @@ data = {
 [node name="DungeonMesh" type="Node3D" parent="." unique_id=1235536515]
 script = ExtResource("4_k3emk")
 GenerateOnReady = false
+CellSize = 2.0
 
 [node name="DungeonExit" parent="." unique_id=403897322 instance=ExtResource("5_h0dj0")]
 

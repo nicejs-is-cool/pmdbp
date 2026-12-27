@@ -3,6 +3,7 @@ extends Node
 var enemy_scene = preload("res://src/scenes/enemy.tscn")
 @onready var player: Player = $Player
 @onready var dungeon_mesh = $DungeonMesh
+var grid_tile_size := 2.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,7 +17,7 @@ func _ready() -> void:
 
 func spawn_enemy(id: int, loc: Vector2):
 	var enemy: Actor = enemy_scene.instantiate()
-	enemy.position = Vector3(loc.x+0.5, 0.53, loc.y+0.5)
+	enemy.position = Vector3((loc.x+0.5)*grid_tile_size, 0.53, (loc.y+0.5)*grid_tile_size)
 	enemy.spawn_monster_id = id # need to do this AFTER they're ready somehow
 	add_child(enemy)
 
@@ -27,10 +28,10 @@ func _process(delta: float) -> void:
 
 func _on_dungeon_mesh_generated() -> void:
 	var pos: Vector2 = $DungeonMesh.GetEntranceGridPosition()
-	$Player.position = Vector3(pos.x+0.5, 2, pos.y+0.5)
+	$Player.position = Vector3((pos.x+0.5)*grid_tile_size, 2, (pos.y+0.5)*grid_tile_size)
 	var epos: Vector2 = $DungeonMesh.GetExitGridPosition()
 	print("exit pos: ", epos)
-	$DungeonExit.position = Vector3(epos.x+0.5, 1, epos.y+0.5)
+	$DungeonExit.position = Vector3((epos.x+0.5)*grid_tile_size, 1, (epos.y+0.5)*grid_tile_size)
 
 
 func _on_dungeon_exit_exit_entered(body: Node3D) -> void:

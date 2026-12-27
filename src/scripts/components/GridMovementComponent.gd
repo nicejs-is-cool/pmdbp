@@ -3,25 +3,36 @@ class_name GridMovementComponent extends MovementComponent
 signal tween_finished
 
 @export var tween_duration: float = 0.35
-@export var grid_tile_size: float = 1.0
+@export var grid_tile_size: float = 2.0
 @export var gravity_raycast: RayCast3D
 
 var grid: MapGenContext
 var is_moving := false
 
+func _vec3_to_2(vec3: Vector3) -> Vector2:
+	return Vector2(vec3.x, vec3.z)
+
 func _get_tile_at(loc: Vector3) -> Tile:
 	return grid.GetTile(int(loc.x), int(loc.z))
 
 func get_grid_position() -> Vector2i:
-	var charpos = character.position.floor()
+	var charpos = (character.position / grid_tile_size).floor()
 	return Vector2i(charpos.x, charpos.z)
+
+func _enemy_at(loc: Vector2):
+	var enemies: Array = grid.Map.GetEnemies()
+	for enemy in enemies:
+		var eloc: Vector2 = enemy.GetLocVector()
+		if eloc.is_equal_approx(loc): return enemy
+	return null
 
 func move():
 	if input_direction:
 		if not is_moving:
-			var next_position = character.position + Vector3(input_direction.x, 0, input_direction.y) * grid_tile_size
-			DebugHud.update_positions(character.position, next_position, get_grid_position())
-			if _get_tile_at(next_position).ID != 1:
+			var next_grid_3d_position = (character.position / grid_tile_size) + Vector3(input_direction.x, 0, input_direction.y)
+			var next_position = next_grid_3d_position * grid_tile_size
+			DebugHud.update_positions(character.position, next_position, get_grid_position(), next_grid_3d_position)
+			if _get_tile_at(next_grid_3d_position).ID != 1 or _enemy_at(_vec3_to_2(next_grid_3d_position.floor())) != null:
 				#print("will collide, returning")
 				return
 			is_moving = true
