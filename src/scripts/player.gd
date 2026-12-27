@@ -18,3 +18,6 @@ func _physics_process(delta: float) -> void:
 	input_component.update()
 	movement_component.input_direction = input_component.input_direction
 	movement_component.tick(delta)
+
+func set_map_context(context: MapGenContext):
+	movement_component.grid = context

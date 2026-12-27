@@ -67,6 +67,7 @@ metadata/_custom_type_script = "uid://caqrrxmyidgph"
 [node name="InputComponent" type="Node" parent="Component" index="0" unique_id=173123948]
 unique_name_in_owner = true
 script = ExtResource("4_ya6j6")
+absolute_direction_mode = true
 metadata/_custom_type_script = "uid://tnpqebb5w0an"
 
 [node name="MovementComponent" type="Node" parent="Component" index="1" unique_id=1401650625 node_paths=PackedStringArray("character")]

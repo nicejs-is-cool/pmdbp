@@ -129,6 +129,15 @@ namespace BPE
 			// Draw the rooms of the FloorPlan onto the tiled map, with 1 TILE padded on each side
 			layout.GenSteps.Add(0, new DrawFloorToTileStep<MapGenContext>(1));
 			layout.GenSteps.Add(2, new FloorStairsStep<MapGenContext, StairsUp, StairsDown>(0, new StairsUp(), new StairsDown()));
+			var enemySpawns = new SpawnList<Enemy>
+			{
+				{ new Enemy(1), 20 },
+				{ new Enemy(1), 20 },
+			};
+			RandomSpawnStep<MapGenContext, Enemy> enemyPlacements = new RandomSpawnStep<MapGenContext, Enemy>(
+				new PickerSpawner<MapGenContext, Enemy>(new LoopedRand<Enemy>(enemySpawns, new RandRange(10, 19)))
+			);
+			layout.GenSteps.Add(6, enemyPlacements);
 			return layout;
 			/*var layout = new MapGen<DungeonGenContext>();
 
@@ -180,7 +189,7 @@ namespace BPE
 				_generated.QueueFree();
 				_generated = null;
 			}
-
+			
 			var st = new SurfaceTool();
 			st.Begin(Mesh.PrimitiveType.Triangles);
 

@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 class_name Actor
 var _setup_finished: bool = false
+var spawn_monster_id = 0 # hack!!!
 var _monster_id: int = 0
 @export var monster_id: int = 0:
 	get:
@@ -23,10 +24,12 @@ var _current_spritesheet: StringName
 var _mon: Monster
 
 func _ready() -> void:
+	monster_id = spawn_monster_id
 	_mon = MonRegistry.get_monster(monster_id)
 	if _mon == null:
 		printerr("Monster with id %04d doesn't exist! Aborting actor setup." % monster_id)
 		return
+	print("setting up")
 	_update_animation_library()
 	_set_spritesheet(&"Walk")
 	_update_name()

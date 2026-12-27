@@ -6,7 +6,9 @@ using System.Collections.Generic;
 namespace BPE
 {
     [GlobalClass]
-    public partial class MapGenContext : GodotObject, ITiledGenContext, IFloorPlanGenContext, IRoomGridGenContext, IViewPlaceableGenContext<StairsUp>, IViewPlaceableGenContext<StairsDown>
+    public partial class MapGenContext : GodotObject, ITiledGenContext,
+        IFloorPlanGenContext, IRoomGridGenContext, IViewPlaceableGenContext<StairsUp>, IViewPlaceableGenContext<StairsDown>,
+        IPlaceableGenContext<Enemy>
     {
         public MapGenContext()
         {
@@ -29,6 +31,7 @@ namespace BPE
         public IRandom Rand => this.Map.Rand;
 
         public ITile GetTile(Loc loc) => this.Map.Tiles[loc.X][loc.Y];
+        public Tile GetTile(int x, int y) => this.Map.Tiles[x][y];
 
         public bool TrySetTile(Loc loc, ITile tile)
         {
@@ -80,6 +83,8 @@ namespace BPE
         int IViewPlaceableGenContext<StairsUp>.Count => this.GenEntrances.Count;
 
         int IViewPlaceableGenContext<StairsDown>.Count => this.GenExits.Count;
+
+        public int Count => throw new NotImplementedException();
 
         public bool CanSetTile(Loc loc, ITile tile)
         {
@@ -155,5 +160,15 @@ namespace BPE
         }
 
         private bool IsTileOccupied(Loc loc) => this.Map.Tiles[loc.X][loc.Y].ID != TileType.ROOM;
+
+        List<Loc> IPlaceableGenContext<Enemy>.GetAllFreeTiles() => this.GetAllFreeTiles(this.GetOpenTiles);
+        List<Loc> IPlaceableGenContext<Enemy>.GetFreeTiles(Rect rect) => this.GetOpenTiles(rect);
+        bool IPlaceableGenContext<Enemy>.CanPlaceItem(Loc loc) => !this.IsTileOccupied(loc);
+
+        void IPlaceableGenContext<Enemy>.PlaceItem(Loc loc, Enemy item)
+        {
+            Enemy enemy = new Enemy(item.ID, loc);
+            this.Map.Enemies.Add(enemy);
+        }
     }
 }

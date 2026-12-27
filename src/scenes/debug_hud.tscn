@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://duymq1gj5hgx4"]
+
+[ext_resource type="Script" uid="uid://lhn6eaikgwv0" path="res://src/scripts/debug_hud.gd" id="1_aca4p"]
+[ext_resource type="Theme" uid="uid://b6uv7n4owgxun" path="res://src/assets/themes/font_theme.tres" id="2_xi8jg"]
+
+[node name="DebugLayer" type="CanvasLayer" unique_id=118694644]
+script = ExtResource("1_aca4p")
+
+[node name="DebugHUD" type="Control" parent="." unique_id=1662888350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PositionLabel" type="Label" parent="DebugHUD" unique_id=1297771469]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("2_xi8jg")
+text = "Grid Position:
+Real Position: "

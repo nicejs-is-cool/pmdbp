@@ -42,6 +42,7 @@ data = {
 
 [node name="DungeonMesh" type="Node3D" parent="." unique_id=1235536515]
 script = ExtResource("4_k3emk")
+GenerateOnReady = false
 
 [node name="DungeonExit" parent="." unique_id=403897322 instance=ExtResource("5_h0dj0")]
 

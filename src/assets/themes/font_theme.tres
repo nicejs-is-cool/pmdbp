@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b6uv7n4owgxun"]
+
+[ext_resource type="FontFile" uid="uid://cm7kqgl0xoxsh" path="res://src/assets/fonts/wondermail.ttf" id="1_q4neu"]
+
+[resource]
+default_font = ExtResource("1_q4neu")
+default_font_size = 32
