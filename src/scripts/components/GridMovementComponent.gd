@@ -6,21 +6,20 @@ signal tween_finished
 @export var grid_tile_size: float = 2.0
 @export var gravity_raycast: RayCast3D
 
-var grid: MapGenContext
 var is_moving := false
 
 func _vec3_to_2(vec3: Vector3) -> Vector2:
 	return Vector2(vec3.x, vec3.z)
 
 func _get_tile_at(loc: Vector3) -> Tile:
-	return grid.GetTile(int(loc.x), int(loc.z))
+	return Global.local_dungeon_context.GetTile(int(loc.x), int(loc.z))
 
 func get_grid_position() -> Vector2i:
 	var charpos = (character.position / grid_tile_size).floor()
 	return Vector2i(charpos.x, charpos.z)
 
 func _enemy_at(loc: Vector2):
-	var enemies: Array = grid.Map.GetEnemies()
+	var enemies: Array = Global.local_dungeon_context.Map.GetEnemies()
 	for enemy in enemies:
 		var eloc: Vector2 = enemy.GetLocVector()
 		if eloc.is_equal_approx(loc): return enemy

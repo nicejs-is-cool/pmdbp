@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SpriteCollab="*uid://phosc5pcafio"
 MonRegistry="*uid://cesb185rer7a"
 DebugHud="*uid://duymq1gj5hgx4"
+Global="*uid://c3cbpk8v5e32f"
 
 [display]
 

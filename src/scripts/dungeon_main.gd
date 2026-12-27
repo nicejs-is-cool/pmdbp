@@ -8,8 +8,9 @@ var grid_tile_size := 2.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#$Actor/GridMovementComponent.update_position()
+	Global.local_player = player
 	dungeon_mesh.Generate()
-	player.set_map_context(dungeon_mesh.Context)
+	Global.local_dungeon_context = dungeon_mesh.Context
 	var enemies = dungeon_mesh.Context.Map.GetEnemies()
 	for enemy in enemies:
 		print(enemy.ID, enemy.GetLocVector())
