@@ -10,7 +10,7 @@ func _ready() -> void:
 	#$Actor/GridMovementComponent.update_position()
 	Global.local_player = player
 	dungeon_mesh.Generate()
-	Global.local_dungeon_context = dungeon_mesh.Context
+	Global.set_dungeon_context(dungeon_mesh.Context)
 	var enemies = dungeon_mesh.Context.Map.GetEnemies()
 	for enemy in enemies:
 		print(enemy.ID, enemy.GetLocVector())

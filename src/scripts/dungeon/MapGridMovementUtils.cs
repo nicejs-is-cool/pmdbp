@@ -5,14 +5,18 @@ namespace PathwaysEngine.Dungeon {
     [GlobalClass]
     public partial class MapGridMovementUtils : GodotObject
     {
-        public MapGenContext mapContext { get; set; }
+        public MapGenContext MapContext { get; set; }
         public Vector2 Offset { get; set; }
         public float YPosition { get; set; }
         public float TileSize { get; set; }
 
         public MapGridMovementUtils(MapGenContext mapCtx)
         {
-            this.mapContext = mapCtx;
+            this.MapContext = mapCtx;
+        }
+        public MapGridMovementUtils()
+        {
+
         }
         public static Vector2 LocToVec(Loc loc)
         {
@@ -33,7 +37,7 @@ namespace PathwaysEngine.Dungeon {
         }
         public bool CanMoveToTile(Vector2 pos)
         {
-            var tile = mapContext.GetTile(VecToLoc(pos)) as Tile;
+            var tile = MapContext.GetTile(VecToLoc(pos)) as Tile;
             if (tile is null) return false;
             return tile.ID == TileType.ROOM;
         }
@@ -43,13 +47,19 @@ namespace PathwaysEngine.Dungeon {
                 pos.X + Offset.X,
                 YPosition,
                 pos.Y + Offset.Y
-            );
+            ) * TileSize;
         }
         public Vector2I To2DPosition(Vector3 pos)
         {
+            /*return new Vector2I(
+                (int)((pos.X - Offset.X) / TileSize),
+                (int)((pos.Z - Offset.Y) / TileSize)
+            );*/
+            // todo: consider the offset properly
+            Vector3 flooredPos = (pos / TileSize).Floor();
             return new Vector2I(
-                (int)(pos.X - Offset.X),
-                (int)(pos.Y - Offset.Y)
+                (int)flooredPos.X,
+                (int)flooredPos.Z
             );
         }
     }
