@@ -10,11 +10,11 @@ var grid_utils: MapGridMovementUtils
 var is_moving := false
 
 func _ready() -> void:
-	Global.dungeon_context_created.connect(setup)
+	PathwaysGlobals.dungeon_context_created.connect(setup)
 
 func setup() -> void:
 	grid_utils = MapGridMovementUtils.new()
-	grid_utils.MapContext = Global.local_dungeon_context
+	grid_utils.MapContext = PathwaysGlobals.local_dungeon_context
 	print("setting tile size to %f" % grid_tile_size)
 	grid_utils.TileSize = grid_tile_size
 	grid_utils.YPosition = 0.53;
@@ -23,7 +23,7 @@ func _vec3_to_2(vec3: Vector3) -> Vector2:
 	return Vector2(vec3.x, vec3.z)
 
 func _get_tile_at(loc: Vector3) -> Tile:
-	return Global.local_dungeon_context.GetTile(int(loc.x), int(loc.z))
+	return PathwaysGlobals.local_dungeon_context.GetTile(int(loc.x), int(loc.z))
 
 func get_grid_position() -> Vector2i:
 	#var charpos = (character.position / grid_tile_size).floor()
@@ -31,7 +31,7 @@ func get_grid_position() -> Vector2i:
 	return grid_utils.To2DPosition(character.position)
 
 func _enemy_at(loc: Vector2):
-	var enemies: Array = Global.local_dungeon_context.Map.GetEnemies()
+	var enemies: Array = PathwaysGlobals.local_dungeon_context.Map.GetEnemies()
 	for enemy in enemies:
 		var eloc: Vector2 = enemy.GetLocVector()
 		if eloc.is_equal_approx(loc): return enemy
