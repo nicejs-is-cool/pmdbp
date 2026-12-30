@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using RogueElements;
 // code taken from rogue elements
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     public abstract class Stairs : ISpawnable
     {

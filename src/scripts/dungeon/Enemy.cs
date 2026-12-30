@@ -1,16 +1,16 @@
 using Godot;
 using RogueElements;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     public partial class Enemy : GodotObject, ISpawnable
     {
         public int ID { get; set; }
         public Loc location { get; set; }
-        
+
         public Enemy()
         {
-            
+
         }
         public Enemy(int id)
         {
@@ -23,7 +23,7 @@ namespace BPE
         }
         protected Enemy(Enemy other) : this(other.ID, other.location)
         {
-            
+
         }
         public Vector2 GetLocVector() => new Vector2(location.X, location.Y);
 

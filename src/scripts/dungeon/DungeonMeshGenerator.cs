@@ -1,7 +1,7 @@
 using Godot;
 using RogueElements;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
 	/// <summary>
 	/// Generates a dungeon with RogueElements and turns it into one ArrayMesh + trimesh collision.
@@ -28,7 +28,7 @@ namespace BPE
 
 		[Signal]
 		public delegate void GeneratedEventHandler();
-		
+
 		public MapGenContext Context { get; private set; }
 
 		private Node3D _generated;
@@ -65,7 +65,7 @@ namespace BPE
 
 		private static void OnGenError(System.Exception ex) => GD.PrintErr("RogueElements: ", ex.ToString());
 
-		
+
 		public void Generate()
 		{
 			ulong seed = Seed != 0 ? (ulong)Seed : MathUtils.Rand.NextUInt64();
@@ -108,7 +108,7 @@ namespace BPE
 				RoomRatio = new RandRange(70),
 				BranchRatio = new RandRange(0, 50),
 			};
-			
+
 			var genericRooms = new SpawnList<RoomGen<MapGenContext>>
 			{
 				{ new RoomGenSquare<MapGenContext>(new RandRange(4, 8), new RandRange(4, 8)), 10 },
@@ -189,7 +189,7 @@ namespace BPE
 				_generated.QueueFree();
 				_generated = null;
 			}
-			
+
 			var st = new SurfaceTool();
 			st.Begin(Mesh.PrimitiveType.Triangles);
 

@@ -6,7 +6,7 @@
 using System;
 using RogueElements;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     public class StairsDown : Stairs, IExit
     {

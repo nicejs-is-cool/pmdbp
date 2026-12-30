@@ -3,11 +3,11 @@ using Godot;
 using Godot.Collections;
 using RogueElements;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     public partial class Map : GodotObject
     {
-        
+
         public ReRandom Rand { get; set; }
         public Tile[][] Tiles { get; set; }
         public int Width => this.Tiles.Length;

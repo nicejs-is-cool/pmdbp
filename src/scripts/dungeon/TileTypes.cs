@@ -1,4 +1,4 @@
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     public enum TileType
     {

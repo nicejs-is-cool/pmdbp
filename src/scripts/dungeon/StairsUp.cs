@@ -1,6 +1,6 @@
 using RogueElements;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     public class StairsUp : Stairs, IEntrance
     {

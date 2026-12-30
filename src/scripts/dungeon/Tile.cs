@@ -1,7 +1,7 @@
 using Godot;
 using RogueElements;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
 	[GlobalClass]
 	public partial class Tile : GodotObject, ITile

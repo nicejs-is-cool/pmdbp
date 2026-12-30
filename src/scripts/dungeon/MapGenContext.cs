@@ -3,7 +3,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-namespace BPE
+namespace PathwaysEngine.Dungeon
 {
     [GlobalClass]
     public partial class MapGenContext : GodotObject, ITiledGenContext,
