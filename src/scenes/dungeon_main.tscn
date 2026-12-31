@@ -17,6 +17,8 @@ sky_material = SubResource("ProceduralSkyMaterial_k3emk")
 background_mode = 2
 sky = SubResource("Sky_h0dj0")
 
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_h0dj0"]
+
 [node name="DungeonMain" type="Node" unique_id=1803842154]
 script = ExtResource("1_wdb6u")
 
@@ -47,5 +49,17 @@ CellSize = 2.0
 
 [node name="DungeonExit" parent="." unique_id=403897322 instance=ExtResource("5_h0dj0")]
 
+[node name="Enemies" type="Node3D" parent="." unique_id=1927921560]
+
+[node name="DebugMesh" type="MeshInstance3D" parent="." unique_id=1566323598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("ImmediateMesh_h0dj0")
+
+[node name="TickTimer" type="Timer" parent="." unique_id=2056265440]
+wait_time = 0.355
+autostart = true
+
+[connection signal="moved" from="Player" to="." method="_on_player_moved"]
 [connection signal="Generated" from="DungeonMesh" to="." method="_on_dungeon_mesh_generated"]
 [connection signal="exit_entered" from="DungeonExit" to="." method="_on_dungeon_exit_exit_entered"]
+[connection signal="timeout" from="TickTimer" to="." method="_on_tick_timer_timeout"]

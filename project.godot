@@ -21,6 +21,7 @@ SpriteCollab="*uid://phosc5pcafio"
 MonRegistry="*uid://cesb185rer7a"
 DebugHud="*uid://duymq1gj5hgx4"
 PathwaysGlobals="*uid://c3cbpk8v5e32f"
+DungeonManager="*uid://m7rsnluf7w5d"
 
 [display]
 

@@ -7,7 +7,6 @@ namespace PathwaysEngine.Dungeon {
     {
         public MapGenContext MapContext { get; set; }
         public Vector2 Offset { get; set; }
-        public float YPosition { get; set; }
         public float TileSize { get; set; }
 
         public MapGridMovementUtils(MapGenContext mapCtx)
@@ -16,7 +15,7 @@ namespace PathwaysEngine.Dungeon {
         }
         public MapGridMovementUtils()
         {
-
+            
         }
         public static Vector2 LocToVec(Loc loc)
         {
@@ -35,19 +34,19 @@ namespace PathwaysEngine.Dungeon {
         {
             return new Loc(vec2.X, vec2.Y);
         }
-        public bool CanMoveToTile(Vector2 pos)
+        public bool CanMoveToTile(Vector2I pos)
         {
             var tile = MapContext.GetTile(VecToLoc(pos)) as Tile;
             if (tile is null) return false;
             return tile.ID == TileType.ROOM;
         }
-        public Vector3 To3DPosition(Vector2I pos)
+        public Vector3 To3DPosition(Vector2I pos, float yPosition)
         {
             return new Vector3(
-                pos.X + Offset.X,
-                YPosition,
-                pos.Y + Offset.Y
-            ) * TileSize;
+                (pos.X + Offset.X) * TileSize,
+                yPosition,
+                (pos.Y + Offset.Y) * TileSize
+            );
         }
         public Vector2I To2DPosition(Vector3 pos)
         {

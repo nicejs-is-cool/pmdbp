@@ -71,7 +71,9 @@ namespace PathwaysEngine.Dungeon
 			ulong seed = Seed != 0 ? (ulong)Seed : MathUtils.Rand.NextUInt64();
 			GD.Print($"Dungeon seed: {seed}");
 
-			Context = BuildLayout().GenMap(seed);
+			//Context = BuildLayout().GenMap(seed);
+			DungeonManager.Instance.Generate(seed);
+			Context = DungeonManager.Instance.GetContext();
 			BuildMeshAndCollision(Context);
 		}
 		public Vector2 GetEntranceGridPosition()
@@ -89,96 +91,6 @@ namespace PathwaysEngine.Dungeon
 				return new Vector2(exit.Loc.X, exit.Loc.Y);
 			}
 			return new Vector2(0, 0);
-		}
-
-		// RogueElements layout (grid of rooms, halls, plus some water)
-		private static MapGen<MapGenContext> BuildLayout()
-		{
-			var layout = new MapGen<MapGenContext>();
-			var startGen = new InitGridPlanStep<MapGenContext>(1)
-			{
-				CellX = 3,
-				CellY = 2,
-				CellWidth = 9,
-				CellHeight = 9,
-			};
-			layout.GenSteps.Add(-4, startGen);
-			var path = new GridPathBranch<MapGenContext>
-			{
-				RoomRatio = new RandRange(70),
-				BranchRatio = new RandRange(0, 50),
-			};
-
-			var genericRooms = new SpawnList<RoomGen<MapGenContext>>
-			{
-				{ new RoomGenSquare<MapGenContext>(new RandRange(4, 8), new RandRange(4, 8)), 10 },
-				{ new RoomGenRound<MapGenContext>(new RandRange(5, 9), new RandRange(5, 9)), 10 }
-			};
-			path.GenericRooms = genericRooms;
-
-			var genericHalls = new SpawnList<PermissiveRoomGen<MapGenContext>>
-			{
-				{ new RoomGenAngledHall<MapGenContext>(50), 10 },
-			};
-			path.GenericHalls = genericHalls;
-			layout.GenSteps.Add(-4, path);
-
-			// Output the rooms into a FloorPlan
-			layout.GenSteps.Add(-2, new DrawGridToFloorStep<MapGenContext>());
-
-			// Draw the rooms of the FloorPlan onto the tiled map, with 1 TILE padded on each side
-			layout.GenSteps.Add(0, new DrawFloorToTileStep<MapGenContext>(1));
-			layout.GenSteps.Add(2, new FloorStairsStep<MapGenContext, StairsUp, StairsDown>(0, new StairsUp(), new StairsDown()));
-			var enemySpawns = new SpawnList<Enemy>
-			{
-				{ new Enemy(1), 20 },
-				{ new Enemy(1), 20 },
-			};
-			RandomSpawnStep<MapGenContext, Enemy> enemyPlacements = new RandomSpawnStep<MapGenContext, Enemy>(
-				new PickerSpawner<MapGenContext, Enemy>(new LoopedRand<Enemy>(enemySpawns, new RandRange(10, 19)))
-			);
-			layout.GenSteps.Add(6, enemyPlacements);
-			return layout;
-			/*var layout = new MapGen<DungeonGenContext>();
-
-			layout.GenSteps.Add(-4, new InitGridPlanStep<DungeonGenContext>(1)
-			{
-				CellX = 6,
-				CellY = 4,
-				CellWidth = 9,
-				CellHeight = 9,
-			});
-
-			var path = new GridPathBranch<DungeonGenContext>
-			{
-				RoomRatio = new RandRange(70),
-				BranchRatio = new RandRange(0, 50),
-				GenericRooms = new SpawnList<RoomGen<DungeonGenContext>>
-				{
-					{ new RoomGenSquare<DungeonGenContext>(new RandRange(4, 8), new RandRange(4, 8)), 10 },
-					{ new RoomGenRound<DungeonGenContext>(new RandRange(5, 9), new RandRange(5, 9)), 10 },
-				},
-				GenericHalls = new SpawnList<PermissiveRoomGen<DungeonGenContext>>
-				{
-					{ new RoomGenAngledHall<DungeonGenContext>(50), 10 },
-				},
-			};
-			layout.GenSteps.Add(-4, path);
-
-			layout.GenSteps.Add(-2, new DrawGridToFloorStep<DungeonGenContext>());
-
-			// 1 tile of wall padding around the map
-			layout.GenSteps.Add(0, new DrawFloorToTileStep<DungeonGenContext>(1));
-
-			// Water, painted over wall tiles
-			var water = new DungeonTile(DungeonTile.Water);
-			layout.GenSteps.Add(3, new PerlinWaterStep<DungeonGenContext>(
-				new RandRange(35), 3, water, new MapTerrainStencil<DungeonGenContext>(false, true, false, false), 1));
-			layout.GenSteps.Add(4, new DropDiagonalBlockStep<DungeonGenContext>(new DungeonTile(DungeonTile.Water)));
-			layout.GenSteps.Add(4, new EraseIsolatedStep<DungeonGenContext>(new DungeonTile(DungeonTile.Water)));
-
-			return layout;*/
-
 		}
 
 		// Mesh + collision
