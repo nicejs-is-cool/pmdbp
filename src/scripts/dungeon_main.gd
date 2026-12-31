@@ -89,4 +89,4 @@ func _on_player_moved() -> void:
 
 
 func _on_tick_timer_timeout() -> void:
-	for enemy: Enemy in enemies_node.get_children(): enemy.force_tick(0.33)
+	for enemy: Enemy in enemies_node.get_children(): enemy.force_tick(get_process_delta_time())
