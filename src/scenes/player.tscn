@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://d0mjdqgyafg2" path="res://src/scripts/components/MovementComponent.gd" id="5_8v6aa"]
 [ext_resource type="Script" uid="uid://btwrqkhgbaxoi" path="res://src/scripts/components/GridMovementComponent.gd" id="7_8v6aa"]
 [ext_resource type="Script" uid="uid://c5ubfrpbqrntd" path="res://src/scripts/components/HealthComponent.gd" id="8_4pcbe"]
+[ext_resource type="Script" uid="uid://dmne3i83eaanc" path="res://src/scripts/components/SpriteDirectionControllerComponent.gd" id="9_xvyn7"]
+[ext_resource type="Script" uid="uid://c5alvjku3qoom" path="res://src/scripts/PathwaysEngine/RotationSpacePoint.gd" id="10_4vu8n"]
+[ext_resource type="Script" uid="uid://cn1bi2kvb0bdw" path="res://src/scripts/PathwaysEngine/RotationSpace.gd" id="11_kc20y"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hwyk6"]
 animation = &"AnimData/Idle"
@@ -42,6 +45,10 @@ states/SpriteDirection_North/node = SubResource("AnimationNodeAnimation_l2v1k")
 states/SpriteDirection_North/position = Vector2(393, 240)
 transitions = ["Start", "MovementBlendSpace", SubResource("AnimationNodeStateMachineTransition_ya6j6"), "MovementBlendSpace", "AnimData_Idle", SubResource("AnimationNodeStateMachineTransition_0qy4j"), "AnimData_Idle", "SpriteDirection_North", SubResource("AnimationNodeStateMachineTransition_8v6aa"), "SpriteDirection_North", "MovementBlendSpace", SubResource("AnimationNodeStateMachineTransition_4pcbe")]
 graph_offset = Vector2(-20, 71)
+
+[sub_resource type="Resource" id="Resource_pxs0f"]
+script = ExtResource("11_kc20y")
+metadata/_custom_type_script = "uid://cn1bi2kvb0bdw"
 
 [node name="Player" unique_id=626342499 instance=ExtResource("1_cusn3")]
 script = ExtResource("2_hwyk6")
@@ -83,6 +90,11 @@ metadata/_custom_type_script = "uid://btwrqkhgbaxoi"
 
 [node name="HealthComponent" type="Node" parent="Component" index="3" unique_id=1456714593]
 script = ExtResource("8_4pcbe")
+
+[node name="SpriteDirectionControllerComponent" type="Node" parent="Component" index="4" unique_id=1736571153 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_xvyn7")
+sprite = NodePath("../../Sprite")
+directions = SubResource("Resource_pxs0f")
 
 [node name="GravityRay" type="RayCast3D" parent="." index="6" unique_id=2006355022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3361084, 0)
