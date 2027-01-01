@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://21mwl4kyeao3" path="res://src/scripts/enemy.gd" id="2_43hrp"]
 [ext_resource type="Script" uid="uid://caqrrxmyidgph" path="res://src/scripts/components/Component.gd" id="3_qedtn"]
 [ext_resource type="Script" uid="uid://btwrqkhgbaxoi" path="res://src/scripts/components/GridMovementComponent.gd" id="4_uaspr"]
+[ext_resource type="Script" uid="uid://c5ubfrpbqrntd" path="res://src/scripts/components/HealthComponent.gd" id="5_uaspr"]
 
 [node name="Enemy" unique_id=626342499 instance=ExtResource("1_e1bd7")]
 script = ExtResource("2_43hrp")
@@ -17,3 +18,6 @@ unique_name_in_owner = true
 script = ExtResource("4_uaspr")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://btwrqkhgbaxoi"
+
+[node name="HealthComponent" type="Node" parent="Component" index="1" unique_id=2009468663]
+script = ExtResource("5_uaspr")
