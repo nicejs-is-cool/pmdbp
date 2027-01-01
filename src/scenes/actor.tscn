@@ -5,6 +5,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://bwydg8hmihk28" path="res://src/assets/monster/0000/sprites/AnimData.xml" id="3_hcmyn"]
 [ext_resource type="FontFile" uid="uid://cm7kqgl0xoxsh" path="res://src/assets/fonts/wondermail.ttf" id="3_hppaw"]
 [ext_resource type="AnimationLibrary" uid="uid://brtfy2sijc2ec" path="res://src/assets/sprite_direction.res" id="4_dejql"]
+[ext_resource type="Script" uid="uid://caqrrxmyidgph" path="res://src/scripts/components/Component.gd" id="6_4v27t"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ftxi"]
 radius = 0.4
@@ -30,6 +31,17 @@ _data = {
 &"RESET": SubResource("Animation_dejql")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dejql"]
+animation = &"AnimData/Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4v27t"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4vu8n"]
+states/AnimData_Idle/node = SubResource("AnimationNodeAnimation_dejql")
+states/AnimData_Idle/position = Vector2(348, 99.55556)
+transitions = ["Start", "AnimData_Idle", SubResource("AnimationNodeStateMachineTransition_4v27t")]
+
 [node name="Actor" type="CharacterBody3D" unique_id=626342499]
 script = ExtResource("1_43djt")
 
@@ -40,7 +52,7 @@ texture_filter = 0
 texture = ExtResource("1_l4461")
 hframes = 9
 vframes = 8
-frame = 1
+frame = 8
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=128488068]
 shape = SubResource("CapsuleShape3D_2ftxi")
@@ -59,5 +71,14 @@ text = "MissingNo"
 font = ExtResource("3_hppaw")
 font_size = 64
 outline_size = 1
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=40659500]
+root_node = NodePath("../Sprite")
+tree_root = SubResource("AnimationNodeStateMachine_4vu8n")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Component" type="Node" parent="." unique_id=1691319498]
+script = ExtResource("6_4v27t")
+metadata/_custom_type_script = "uid://caqrrxmyidgph"
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

@@ -2,22 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://bmdrtgy86vltu" path="res://src/scenes/actor.tscn" id="1_e1bd7"]
 [ext_resource type="Script" uid="uid://21mwl4kyeao3" path="res://src/scripts/enemy.gd" id="2_43hrp"]
-[ext_resource type="Script" uid="uid://caqrrxmyidgph" path="res://src/scripts/components/Component.gd" id="3_qedtn"]
 [ext_resource type="Script" uid="uid://btwrqkhgbaxoi" path="res://src/scripts/components/GridMovementComponent.gd" id="4_uaspr"]
 [ext_resource type="Script" uid="uid://c5ubfrpbqrntd" path="res://src/scripts/components/HealthComponent.gd" id="5_uaspr"]
 
 [node name="Enemy" unique_id=626342499 instance=ExtResource("1_e1bd7")]
 script = ExtResource("2_43hrp")
+debug_draw_pathfinding = false
 
-[node name="Component" type="Node" parent="." index="4" unique_id=238907690]
-script = ExtResource("3_qedtn")
-metadata/_custom_type_script = "uid://caqrrxmyidgph"
-
-[node name="GridMovementComponent" type="Node" parent="Component" index="0" unique_id=98329088 node_paths=PackedStringArray("character")]
+[node name="GridMovementComponent" type="Node" parent="Component" parent_id_path=PackedInt32Array(1691319498) index="0" unique_id=1622080907 node_paths=PackedStringArray("character")]
 unique_name_in_owner = true
 script = ExtResource("4_uaspr")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://btwrqkhgbaxoi"
 
-[node name="HealthComponent" type="Node" parent="Component" index="1" unique_id=2009468663]
+[node name="HealthComponent" type="Node" parent="Component" parent_id_path=PackedInt32Array(1691319498) index="1" unique_id=863626233]
 script = ExtResource("5_uaspr")
