@@ -19,7 +19,7 @@ func _ready() -> void:
 	dungeon_mesh.Generate()
 	#PathwaysGlobals.set_dungeon_context(dungeon_mesh.Context)
 	#PathwaysGlobals.get_dungeon_manager().set_current(dungeon_mesh.Context)
-	
+
 
 func setup_player():
 	grid_utils.TileSize = grid_tile_size
@@ -54,8 +54,8 @@ func setup_astar() -> void:
 			var map_point = ctx.GetTile(x, y)
 			if map_point.ID != 1:
 				astar_grid.set_point_solid(Vector2i(x, y), true)
-	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
-	astar_grid.update()
+	#astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	#astar_grid.update() # is doing it twice even necessary?
 
 
 func _on_dungeon_mesh_generated() -> void:
