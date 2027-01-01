@@ -5,7 +5,7 @@ class_name RotationSpace extends Resource
 func get_point_at_angle(angle: float) -> RotationSpacePoint:
 	if points.size() == 0: return null
 	var closest_point: RotationSpacePoint = points[0]
-	var smallest_diff: float = absf(angle_difference(angle, closest_point))
+	var smallest_diff: float = absf(angle_difference(angle, closest_point.angle))
 	for point in points:
 		var current_diff: float = absf(angle_difference(angle, point.angle))
 		if current_diff < smallest_diff:

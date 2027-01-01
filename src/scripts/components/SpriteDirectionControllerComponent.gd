@@ -5,5 +5,8 @@ class_name SpriteDirectionControllerComponent extends Component
 var input_direction: Vector2
 
 func tick():
+	if input_direction == Vector2.ZERO: return
 	var point: RotationSpacePoint = directions.get_point_at_angle(input_direction.angle())
+	print("input is: ", rad_to_deg(input_direction.angle()) ,"° setting point: ", rad_to_deg(point.angle), "°")
+	if point == null: return
 	sprite.frame_coords.y = point.sprite_index

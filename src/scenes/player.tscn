@@ -46,12 +46,60 @@ states/SpriteDirection_North/position = Vector2(393, 240)
 transitions = ["Start", "MovementBlendSpace", SubResource("AnimationNodeStateMachineTransition_ya6j6"), "MovementBlendSpace", "AnimData_Idle", SubResource("AnimationNodeStateMachineTransition_0qy4j"), "AnimData_Idle", "SpriteDirection_North", SubResource("AnimationNodeStateMachineTransition_8v6aa"), "SpriteDirection_North", "MovementBlendSpace", SubResource("AnimationNodeStateMachineTransition_4pcbe")]
 graph_offset = Vector2(-20, 71)
 
+[sub_resource type="Resource" id="Resource_dwo0t"]
+script = ExtResource("10_4vu8n")
+angle = 1.5707963267948966
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_clu0n"]
+script = ExtResource("10_4vu8n")
+angle = -1.5707963267948966
+sprite_index = 4
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_4vu8n"]
+script = ExtResource("10_4vu8n")
+angle = 3.141592653589793
+sprite_index = 6
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_kc20y"]
+script = ExtResource("10_4vu8n")
+sprite_index = 2
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_lsi8j"]
+script = ExtResource("10_4vu8n")
+angle = 0.7853981633974483
+sprite_index = 1
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_hhiii"]
+script = ExtResource("10_4vu8n")
+angle = -2.356194490192345
+sprite_index = 5
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_wpkk7"]
+script = ExtResource("10_4vu8n")
+angle = -0.7853981633974483
+sprite_index = 3
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
+[sub_resource type="Resource" id="Resource_myy50"]
+script = ExtResource("10_4vu8n")
+angle = 2.356194490192345
+sprite_index = 7
+metadata/_custom_type_script = "uid://c5alvjku3qoom"
+
 [sub_resource type="Resource" id="Resource_pxs0f"]
 script = ExtResource("11_kc20y")
+points = Array[ExtResource("10_4vu8n")]([SubResource("Resource_dwo0t"), SubResource("Resource_clu0n"), SubResource("Resource_4vu8n"), SubResource("Resource_kc20y"), SubResource("Resource_lsi8j"), SubResource("Resource_hhiii"), SubResource("Resource_wpkk7"), SubResource("Resource_myy50")])
 metadata/_custom_type_script = "uid://cn1bi2kvb0bdw"
 
-[node name="Player" unique_id=626342499 instance=ExtResource("1_cusn3")]
+[node name="Player" unique_id=626342499 node_paths=PackedStringArray("movement_component") instance=ExtResource("1_cusn3")]
 script = ExtResource("2_hwyk6")
+movement_component = NodePath("Component/GridMovementComponent")
 
 [node name="Sprite" parent="." index="0" unique_id=434802175]
 frame = 0
@@ -60,6 +108,7 @@ frame = 0
 deterministic = true
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="4" unique_id=943752636]
+active = false
 root_node = NodePath("../Sprite")
 tree_root = SubResource("AnimationNodeStateMachine_2ftxi")
 advance_expression_base_node = NodePath("..")
@@ -92,6 +141,7 @@ metadata/_custom_type_script = "uid://btwrqkhgbaxoi"
 script = ExtResource("8_4pcbe")
 
 [node name="SpriteDirectionControllerComponent" type="Node" parent="Component" index="4" unique_id=1736571153 node_paths=PackedStringArray("sprite")]
+unique_name_in_owner = true
 script = ExtResource("9_xvyn7")
 sprite = NodePath("../../Sprite")
 directions = SubResource("Resource_pxs0f")
@@ -100,3 +150,4 @@ directions = SubResource("Resource_pxs0f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3361084, 0)
 
 [connection signal="animation_started" from="AnimationTree" to="." method="_on_animation_tree_animation_started"]
+[connection signal="direction_update" from="Component/InputComponent" to="." method="_on_input_component_direction_update"]

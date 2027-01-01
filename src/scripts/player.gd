@@ -8,6 +8,7 @@ signal moved
 @onready var animation_tree: AnimationTree = $AnimationTree
 @export var movement_component: MovementComponent
 @onready var input_component: InputComponent = %InputComponent
+@onready var sprite_dir_controller: SpriteDirectionControllerComponent = %SpriteDirectionControllerComponent
 
 func _ready() -> void:
 	if movement_component is GridMovementComponent:
@@ -26,3 +27,8 @@ func _physics_process(delta: float) -> void:
 	input_component.update()
 	movement_component.input_direction = input_component.input_direction
 	movement_component.tick(delta)
+	sprite_dir_controller.input_direction = input_component.input_direction
+	sprite_dir_controller.tick()
+
+func _on_input_component_direction_update() -> void:
+	return
